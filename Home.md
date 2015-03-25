@@ -5,9 +5,13 @@ The BBN Arbitrary Pulse Sequencer (APS) is an arbitrary waveform generator with 
 
 The most current version of the documentation *should* reside in the `docs/` folder of the repository. We are still moving content there, so this page is provided as a temporary solution.
 
+Installation
+------------
+
+Download the latest `aps-vX.X.7z` file from the downloads tab in the repository. To use these drivers, you simply need to add the relevant paths to your MATLAB or python code. Before plugging in the APS, you must also install a recent version of [FTDI's D2XX driver](http://www.ftdichip.com/Drivers/D2XX.htm).
+
 Programmer's reference
 ---------
-
 
 Interface drivers for the BBN APS are available on several platforms including: MATLAB, Python, and LabVIEW. Effort has been made to use consistent naming across these interfaces, so that method signatures look similar in the various platforms. The following methods are available on all platforms, and are consider `public' methods, in the sense that the API for these methods is expected to be consistent across major software versions. Use of methods outside of this list may result in broken code when receiving future software updates.
 
