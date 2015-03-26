@@ -47,7 +47,6 @@ Using gcc on Windows is a rapidly moving target.  Our setup has changed every co
 
 OS X mostly works out of the box with the latest XCode installed. Use `brew` to install hdf5:
 
-Install with `brew`:
 ```bash
 brew tap homebrew/science
 brew install hdf5 --c++11 --with-cxx
