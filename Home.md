@@ -223,6 +223,10 @@ It is also possible to play single waveforms in either a triggered or continuous
     % load waveform in float mode (scaled (-1-1))
     aps.loadWaveform(1, exp(-(linspace(-2,2,100).^2)));
 
+    % set to waveform mode
+    aps.setRunMode(1, aps.RUN_WAVEFORM);
+    aps.setRunMode(3, aps.RUN_WAVEFORM);
+
     % configure output rate and trigger source
     aps.triggerSource = `internal';
     aps.triggerInterval = '20e-3';
