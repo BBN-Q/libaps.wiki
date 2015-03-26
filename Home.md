@@ -189,6 +189,10 @@ The same thing can be accomplished with calls to individual methods:
     % load pulse sequence
     aps.loadConfig(`Ramsey/Ramsey.h5');
 
+    % set to sequence mode
+    aps.setRunMode(1, aps.RUN_SEQUENCE);
+    aps.setRunMode(3, aps.RUN_SEQUENCE);
+
     % configure output rate and trigger source
     aps.samplingRate = 1200;
     aps.triggerSource = `external';
