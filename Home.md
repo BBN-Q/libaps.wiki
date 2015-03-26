@@ -10,6 +10,8 @@ Installation
 
 Download the latest `aps-vX.X.7z` file from the downloads tab in the repository. To use these drivers, you simply need to add the relevant paths to your MATLAB or python code. Before plugging in the APS, you must also install a recent version of [FTDI's D2XX driver](http://www.ftdichip.com/Drivers/D2XX.htm).
 
+For maintainers, please see [[Requirements and Dependencies]].
+
 Programmer's reference
 ---------
 
