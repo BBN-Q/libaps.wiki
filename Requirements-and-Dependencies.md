@@ -22,46 +22,30 @@ OS X:
 
 ## Windows 
 
-We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in.  This setup has been tested with mingwbuilds gcc 4.8.1 (needed to avoid this [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=52015)); HDF5 1.8.12; cmake 2.8.12.
+Using gcc on Windows is a rapidly moving target.  Our setup has changed every couple of months but the latest and most painless way has been using [MSYS2](http://sourceforge.net/projects/msys2/) and the [MinGW-w64](http://mingw-w64.sourceforge.net/) gcc compiler stack. 
 
-1. [Download](http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download) and install the latest mingw-builds distributions using the GUI installer. There a good explanation of the different versions [here](http://mingw-w64.sourceforge.net/download.php) but we use SEH exceptions and and posix threads for C++11 threading. 
-2. For using MSYS [download](https://sourceforge.net/projects/mingw/files/latest/download) the latest MinGW gui installer and install the msys-base package.  Don't bother installing the mingw package as we will use the mingw-builds compiler from above. 
-3. You can use the MSYS shell with a particular mingw-builds compiler by adding compiler to the path or use a script to launch the shell.
-```bat
-echo off
-set PATH=C:\Program Files\mingw-builds\x64-4.8.1-posix-seh-rev5\mingw64\bin;%PATH%
-rem echo %PATH%
-C:\MinGW\msys\1.0\msys.bat --rxvt
-``` 
-### HDF5
+1. [Download](http://msys2.github.io/) the MSYS2 installer and follow the instructions to install and update in place. 
+2. Use pacman package manager to install some additional tools and libraries:
 
-HDF5 can be a pain to build because of some complicated meta-building process where the build code writes more code.  However, it has not been too bad with the latest versions.  
+  ```bash
+  pacman -S make
+  pacman -S mingw64/mingw-w64-x86_64-cmake
+  pacman -S mingw64/mingw-w64-x86_64-gcc
+  pacman -S mingw64/mingw-w64-x86_64-gdb
+  pacman -S mingw64/mingw-w64-x86_64-hdf5
+  ```
+3. Finally build in the libaps folder
 
-1. We'll use cmake to set things up. [Download](http://www.cmake.org/cmake/resources/software.html) the zip distribution and add the bin folder inside to your msys path:
-```bash
- export PATH=$PATH:/path/to/cmake/bin
-```
-2. Download the latest HDF5 source from [here](http://www.hdfgroup.org/HDF5/release/obtainsrc.html). 
-3. Move into the src directory, make a build folder and move into it.  
-3. Start the cmake gui with
-```bash
-cmake-gui ../
-```
-4. The GUI will fire up with the appropriate build and src directories.  Hit "Configure" to start things and choose MSYS MakeFiles with default native compilers. For some reason the first try might flake out because it doesn't find the C++ compiler so try again and it works. 
-5. cmake doesn't pick up a necessary library so add -lws2_32 to both ```CMAKE_C_STANDARD_LIBRARIES``` and ```CMAKE_CXX_STANDARD_LIBRARIES```.  You may have to enable the "Advanced" check box to see these. 
-6. Setup to build the shared and C++ libraries by enabling ```HDF5_BUILD_CPP_LIB``` and ```BUILD_SHARED_LIB```. 
-7. You can also choose a new install path with ```CMAKE_INSTALL_PREFIX```. 
-8. Hit generate to create the makefiles and exit.
-9. Build and install with:
-```bash
-make install 
-```
+  ```
+  mkdir build
+  cd build
+  cmake -G "MSYS Makefiles" -DCMAKE_BUILD_TYPE=Debug ../src/
+  make
+  ```
 
 ## OS X
 
-OS X mostly works out of the box with the latest XCode installed. 
-
-### HDF5 build instructions
+OS X mostly works out of the box with the latest XCode installed. Use `brew` to install hdf5:
 
 Install with `brew`:
 ```bash
@@ -72,15 +56,15 @@ brew install hdf5 --c++11 --with-cxx
 ## py2exe of Python APS GUI
 This is straightforward with the included setup.py. 
 ```bash
-cd QLABROOT/hardware/APS/python
+cd src/python
 python setup.py py2exe
 ```
 This will generate a build and dist folder.  The dist folder is what we want but need to move in some dependencies that py2exe doesn't pick up. 
 ```bash
-cd QLABROOT/hardware/APS/python/
+cd src/python/
 cp APS.ui dist/
-cp -r ../libaps-cpp/build32 dist/
-cp -r ../bitfiles dist/
+cp -r ../../build32 dist/
+cp -r ../../bitfiles dist/
 ```
 The folder can now be zipped and distributed. 
 
