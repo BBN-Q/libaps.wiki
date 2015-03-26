@@ -36,7 +36,7 @@ Using gcc on Windows is a rapidly moving target.  Our setup has changed every co
   ```
 3. Finally build in the libaps folder
 
-  ```
+  ```bash
   mkdir build
   cd build
   cmake -G "MSYS Makefiles" -DCMAKE_BUILD_TYPE=Debug ../src/
